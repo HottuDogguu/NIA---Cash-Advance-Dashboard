@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import "./index.css";
 
 import {
   LineChart,
@@ -161,17 +162,10 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="flex h-screen bg-[#F1E2F4] overflow-hidden">
-      
-      {/* SIDEBAR */}
-      <Sidebar />
+    <div className="flex flex-col bg-[#F1E2F4] min-h-full">
 
       {/* MAIN CONTENT */}
-      <main className="flex-1 flex flex-col pt-3 px-8 pb-10 gap-6 overflow-auto">
-
-        {/* APPBAR */}
-        <AppBar />
-
+      <main className="flex flex-col pt-3 px-8 pb-10 gap-6">
         {/* CHARTS */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 

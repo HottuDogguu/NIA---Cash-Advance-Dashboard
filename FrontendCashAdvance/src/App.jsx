@@ -1,14 +1,23 @@
-import React from 'react';
-import Dashboard from './Dashboard'; 
-import AppBar from './shellroute/AppBar';// Make sure this file is in the same folder as App.jsx
+import { Routes, Route } from "react-router-dom";
 
+import Login from "./auth/Login";
+import Dashboard from "./Dashboard";
+import Reporting from "./navigation_direction/Reporting";
+import Logs  from "./navigation_direction/Logs";
+import DashboardLayout from "./layout/Layout";
 
-const App = () => {
+function App() {
   return (
-    <div>
-      <Dashboard />
-    </div>
+    <Routes>
+      <Route path="/" element={<Login />} />
+
+      <Route element={<DashboardLayout />}>
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/Reporting" element={<Reporting />} />
+        <Route path="/Logs" element={<Logs />} />
+      </Route>
+    </Routes>
   );
-};
+}
 
 export default App;
